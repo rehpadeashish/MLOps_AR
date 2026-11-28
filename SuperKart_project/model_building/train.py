@@ -8,7 +8,7 @@ import mlflow.sklearn
 
 from mlflow.models import infer_signature
 
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import (
     mean_absolute_error,
@@ -56,22 +56,20 @@ print(f"y_test shape : {y_test.shape}")
 # 3. Define model
 # ---------------------------------------------------------
 
-model = RandomForestRegressor(
+model = HistGradientBoostingRegressor(
     random_state=42
 )
-
 
 # ---------------------------------------------------------
 # 4. Define hyperparameter grid
 # ---------------------------------------------------------
 
 param_grid = {
-    "n_estimators": [100, 200],
-    "max_depth": [None, 10, 20],
-    "min_samples_split": [2, 5],
-    "min_samples_leaf": [1, 2]
+    "max_iter": [100, 200],
+    "max_leaf_nodes": [15, 31],
+    "learning_rate": [0.05, 0.1],
+    "min_samples_leaf": [10, 20]
 }
-
 
 # ---------------------------------------------------------
 # 5. MLflow experiment
