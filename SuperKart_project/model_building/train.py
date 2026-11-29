@@ -202,36 +202,39 @@ with mlflow.start_run():
     )
 
 
-    # -----------------------------------------------------
-    # 12. Log best model to MLflow
-    # -----------------------------------------------------
+# -----------------------------------------------------
+# 12. Save best model locally
+# -----------------------------------------------------
+
+os.makedirs(MODEL_DIR, exist_ok=True)
+
+joblib.dump(
+    best_model,
+    MODEL_PATH
+)
+
+print(f"\nBest model saved successfully: {MODEL_PATH}")
+
+
+# -----------------------------------------------------
+# 13. Log best model to MLflow
+# -----------------------------------------------------
+
+try:
 
     mlflow.sklearn.log_model(
         sk_model=best_model,
         name="SuperKart_model",
         input_example=input_example,
-        signature=signature
+        signature=signature,
+        skops_trusted_types=[
+            "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor"
+        ]
     )
 
+    print("Model successfully logged to MLflow.")
 
-    # -----------------------------------------------------
-    # 13. Save best model to deployment folder
-    # -----------------------------------------------------
+except Exception as e:
 
-    os.makedirs(
-        MODEL_DIR,
-        exist_ok=True
-    )
-
-    joblib.dump(
-        best_model,
-        MODEL_PATH
-    )
-
-    print(
-        "\nBest model saved successfully:"
-    )
-
-    print(
-        MODEL_PATH
-    )
+    print(f"MLflow model logging failed: {e}")
+    print("Local model is already saved successfully.")
