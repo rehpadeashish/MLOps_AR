@@ -5,6 +5,16 @@ import joblib
 import os
 from sklearn.preprocessing import LabelEncoder
 
+import sys
+
+print("Python version:", sys.version)
+
+try:
+    import joblib
+    print("Joblib version:", joblib.__version__)
+except ImportError as e:
+    print("Joblib import failed:", e)
+
 
 # =========================================================
 # 1. Page Configuration
